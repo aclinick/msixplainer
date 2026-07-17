@@ -178,6 +178,38 @@ public sealed partial class MainPage : Page
         }
     }
 
+    // Opens the selected app's install folder in a terminal. Tries Windows
+    // Terminal first, then falls back to PowerShell / cmd (see TerminalLauncher).
+    private void OnOpenInstallFolderInTerminal(object sender, RoutedEventArgs e)
+    {
+        if (sender is not FrameworkElement { DataContext: InstalledPackage pkg })
+            return;
+
+        foreach (var option in Services.TerminalLauncher.GetLaunchOptions(pkg.InstallLocation))
+        {
+            try
+            {
+                var psi = new System.Diagnostics.ProcessStartInfo
+                {
+                    FileName = option.FileName,
+                    UseShellExecute = true,
+                };
+                if (!string.IsNullOrEmpty(option.Arguments))
+                    psi.Arguments = option.Arguments;
+                if (!string.IsNullOrEmpty(option.WorkingDirectory))
+                    psi.WorkingDirectory = option.WorkingDirectory;
+
+                System.Diagnostics.Process.Start(psi);
+                return;
+            }
+            catch (System.Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(
+                    $"[MSIXplainer] Terminal launch '{option.FileName}' failed: {ex.Message}");
+            }
+        }
+    }
+
     private void EnterCompareMode()
     {
         ViewModel.IsCompareMode = true;
