@@ -97,6 +97,16 @@
                         <ListView.ItemTemplate>
                             <DataTemplate x:DataType="models:InstalledPackage">
                                 <Grid ColumnSpacing="12" Padding="0,4">
+                                    <Grid.ContextFlyout>
+                                        <MenuFlyout>
+                                            <MenuFlyoutItem Text="Open install folder in Terminal"
+                                                            Click="OnOpenInstallFolderInTerminal">
+                                                <MenuFlyoutItem.Icon>
+                                                    <FontIcon Glyph="&#xE756;" />
+                                                </MenuFlyoutItem.Icon>
+                                            </MenuFlyoutItem>
+                                        </MenuFlyout>
+                                    </Grid.ContextFlyout>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto" />
                                         <ColumnDefinition Width="*" />
